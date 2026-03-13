@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的高中三年轉變之旅</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--bg);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 動態漸層背景 */
+        .bg-animate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0f172a 100%);
+            z-index: -1;
+        }
+
+        /* Hero 區塊 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 時間軸容器 */
+        .timeline-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 80%;
+            background: rgba(255,255,255,0.1);
+            transform: translateX(-50%);
+        }
+
+        /* 年度卡片 */
+        .year-section {
+            margin-bottom: 100px;
+            position: relative;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .year-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .year-label {
+            background: var(--primary);
+            width: fit-content;
+            padding: 5px 20px;
+            border-radius: 20px;
+            margin: 0 auto 30px;
+            font-weight: bold;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* 插入式按鍵卡片 (毛玻璃效果) */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .insert-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .insert-card:hover {
+            transform: scale(1.03);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        /* 創意按鍵 */
+        .magic-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .magic-btn:hover {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 0 20px var(--secondary);
+        }
+
+        /* 手機版適配 */
+        @media (max-width: 768px) {
+            .card-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate"></div>
+
+    <section class="hero animate__animated animate__fadeIn">
+        <h1>從探索到卓越</h1>
+        <p>這是我高中三年的進化史，點擊下方區塊查看具體成果</p>
+        <div style="margin-top: 50px;">↓ 滾動開啟旅程</div>
+    </section>
+
+    <div class="timeline-container">
+        
+        <div class="year-section" id="grade1">
+            <div class="year-label">高一：探索與基礎</div>
+            <div class="card-grid">
+                <div class="insert-card">
+                    <h3>自主學習：基礎程式開發</h3>
+                    <p>第一次接觸 Python，完成了簡單的爬蟲工具。</p>
+                    <a href="#" class="magic-btn">開啟專案檔案</a>
+                </div>
+                <div class="insert-card">
+                    <h3>社團表現：吉他社</h3>
+                    <p>學會了團隊協作與跨校活動籌備。</p>
+                    <a href="#" class="magic-btn">活動照片集</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="year-section" id="grade2">
+            <div class="year-label">高二：深化與專業</div>
+            <div class="card-grid">
+                <div class="insert-card">
+                    <h3>學科專題：社會科學研究</h3>
+                    <p>深入訪談 20 位職人，分析職涯選擇因素。</p>
+                    <a href="#" class="magic-btn">閱讀研究論文</a>
+                </div>
+                <div class="insert-card">
+                    <h3>競賽經歷：學科能力競賽</h3>
+                    <p>代表學校參加校際數學聯賽並獲佳作。</p>
+                    <a href="#" class="magic-btn">查看獲獎證明</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="year-section" id="grade3">
+            <div class="year-label">高三：整合與突破</div>
+            <div class="card-grid">
+                <div class="insert-card">
+                    <h3>多元表現：綜合回顧</h3>
+                    <p>三年的志工服務與幹部經歷，鍛鍊領導力。</p>
+                    <a href="#" class="magic-btn">觀看自傳 PPT</a>
+                </div>
+                <div class="insert-card">
+                    <h3>學習心得總結</h3>
+                    <p>關於高中學習反思與對大學生涯的展望。</p>
+                    <a href="#" class="magic-btn">下載綜合心得</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 50px; opacity: 0.5;">
+        設計者：[你的名字] | 2024 備審資料專用
+    </footer>
+
+    <script>
+        // 簡單的滾動監測動畫
+        const observerOptions = { threshold: 0.2 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.year-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
